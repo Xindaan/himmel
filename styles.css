@@ -1,0 +1,376 @@
+/* ═══ Ein Himmel, viele Welten — Himmel · Nachtblau ═══
+   Vollständige styles.css. Ersetzt die bisherige Datei.
+   app.js unverändert. index.html: drei Verschiebungen, siehe PRUEFLISTE.md.
+   Geänderte oder neue Stellen sind mit ▸ markiert. */
+
+:root{
+  --ink:#070A12;
+  --ink-2:#0B111C;
+  --ink-3:#111A2B;
+  --deep:#05070C;                        /* ▸ Fuß, Himmelsbild */
+  --stage:#080C15;                       /* ▸ Diagrammgrund */
+  --paper:#EAE6DC;
+  --head:#F6F2E9;                        /* ▸ Überschriften */
+  --paper-dim:#B4B0A8;
+  --caption:#8C919E;                     /* ▸ Bildunterschriften */
+  --muted:#7B8295;
+  --ghost:#5F6779;                       /* ▸ Etiketten im Fuß */
+  --rule:rgba(234,230,220,.14);
+  --rule-soft:rgba(234,230,220,.07);
+  --rule-firm:rgba(234,230,220,.16);     /* ▸ obere Grenze eines Grafikblocks */
+  --gold:#E4B063;
+  --silver:#A9BCD6;
+  --ember:#E38663;
+  --teal:#66C2A6;
+  /* --warn entfällt: war eine Kopie von --gold */
+
+  --serif:"Iowan Old Style","Charter","Hoefler Text","Palatino Linotype",Palatino,Georgia,serif;
+  --text:"Charter","Iowan Old Style","Hoefler Text",Georgia,serif;
+  --sans:"Avenir Next","Helvetica Neue",Helvetica,Arial,sans-serif;
+
+  --svgk:1;
+  --wrap:1120px;
+  --pad:clamp(20px,4vw,40px);            /* ▸ */
+  --gutter:24px;                         /* ▸ Spaltensteg */
+
+  --s1:8px; --s2:16px; --s3:24px; --s4:32px; --s5:48px; --s6:64px;   /* ▸ Grundmaß 8 */
+  --step:clamp(3.5rem,5.2vw,6.5rem);     /* ▸ 104 bei 1440 */
+  --step-key:clamp(4.9rem,7.3vw,9.1rem); /* ▸ Kapitel IV, × 1,4 */
+}
+
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;background:var(--ink);color:var(--paper);
+  font-family:var(--text);font-size:clamp(16px,1.05vw + 13px,17px);line-height:1.6;
+  -webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;
+  overflow-x:hidden;
+}
+.wrap{max-width:var(--wrap);margin:0 auto;padding:0 var(--pad)}
+
+.skip{position:absolute;left:-9999px;top:0;background:var(--gold);color:#12161F;
+  padding:.6em 1em;z-index:50;font-family:var(--sans);font-size:.85rem}
+.skip:focus{left:0}
+
+/* ── Kopf ── */
+.hero{
+  padding:clamp(4rem,9.5vw,8.5rem) 0 clamp(2.6rem,6vw,6.5rem);
+  background:
+    radial-gradient(115% 85% at 50% -18%, #1A2540 0%, rgba(26,37,64,0) 62%),
+    linear-gradient(180deg,#0C1322 0%, var(--ink) 100%);
+  border-bottom:1px solid var(--rule-soft);
+}
+.kicker{
+  font-family:var(--sans);font-size:11px;letter-spacing:.24em;text-transform:uppercase;
+  color:var(--muted);margin:0 0 var(--s3);
+}
+h1{
+  font-family:var(--serif);font-weight:400;line-height:1.02;letter-spacing:.004em;
+  font-size:clamp(2.9rem,5.4vw,4.5rem);margin:0 0 var(--s4);color:var(--head);   /* ▸ */
+}
+.lede{max-width:42ch;font-size:clamp(1.05rem,.55vw + .95rem,1.3rem);line-height:1.5;
+  color:var(--paper-dim);margin:0 0 var(--s5)}                                   /* ▸ */
+/* ▸ Auftaktnotiz mit auslaufender Haarlinie */
+.hero-note{font-family:var(--sans);font-size:12.5px;letter-spacing:.06em;color:var(--muted);
+  margin:0;display:flex;align-items:center;gap:var(--s2);max-width:520px}
+.hero-note::after{content:"";flex:1;height:1px;background:var(--rule)}
+
+/* ── Kapitel ──
+   ▸ Kopf zweizeilig: Ziffer + Haarlinie, darunter der Titel.
+     Markup bleibt <div class="chead"><span class="cnum">I</span><h2>…</h2></div> */
+.chapter{padding:var(--step) 0;border-bottom:1px solid var(--rule-soft)}
+.chead{display:flex;flex-wrap:wrap;align-items:center;gap:0 20px;margin:0 0 var(--s2)}
+.cnum{font-family:var(--sans);font-size:11px;letter-spacing:.3em;color:var(--muted);
+  flex:0 0 auto;order:0}
+.chead::after{content:"";order:1;flex:1 1 0;height:1px;background:var(--rule-soft)}
+.chead h2{order:2;flex:0 0 100%;margin-top:20px}
+h2{font-family:var(--serif);font-weight:400;font-size:clamp(1.7rem,2.6vw,2.5rem);
+  line-height:1.1;margin:0;color:var(--head);letter-spacing:.004em}
+.clede{max-width:56ch;color:var(--paper-dim);margin:0 0 var(--s5);
+  font-size:clamp(1rem,.4vw + .9rem,1.19rem);line-height:1.55}                   /* ▸ */
+
+/* ▸ Kapitel IV ist das Kernstück und der einzige Grundwechsel der Seite. */
+#finsternis{
+  background:linear-gradient(180deg,var(--ink-2) 0%,#080C15 100%);
+  padding:var(--step-key) 0;
+}
+#finsternis .chead::after{background:var(--rule)}
+#finsternis .cnum{color:var(--paper-dim)}
+#finsternis h2{font-size:clamp(2rem,3.4vw,3.25rem);line-height:1.06}
+#finsternis .clede{max-width:52ch;font-size:clamp(1.05rem,.55vw + .95rem,1.3rem);line-height:1.5}
+
+/* ── Grafikblock ──
+   ▸ Regel 1: Grafik, Bildunterschrift und die zugehörigen Bedienelemente sind
+     ein Block: oben --rule-firm, unten --rule-soft, innen kein Trennstrich.
+   ▸ Regel 2: .stage und .panel sind Flex-Spalten; die Bedienbank sitzt mit
+     margin-top:auto unten. Ungleiche Spaltenhöhen erzeugen dadurch Luft im
+     Block statt eines Lochs an seinem Ende. */
+.journey,.glow,.sim{
+  display:grid;grid-template-columns:repeat(12,1fr);gap:var(--s4) var(--gutter);
+  align-items:stretch;
+  border-top:1px solid var(--rule-firm);
+  border-bottom:1px solid var(--rule-soft);
+  padding:var(--s4) 0 36px;
+}
+.journey > .stage,.glow > .stage,.sim > .stage{grid-column:span 7}
+.journey > .panel,.glow > .panel,.sim > .panel{grid-column:span 5}
+.stage,.panel{display:flex;flex-direction:column;min-width:0;margin:0;position:relative}
+.stage > .controls,.panel > .controls{margin-top:auto;padding-top:var(--s4)}
+
+.stage svg{display:block;width:100%;height:auto;
+  background:var(--stage);border:1px solid var(--rule-soft);border-radius:3px}
+.stage-flat svg{background:transparent;border:0}
+
+/* ▸ Regel 3: die Bildunterschrift. 28-px-Haarlinie, Text-Serif, eigene Farbe. */
+.scalenote{
+  font-family:var(--text);font-size:13.5px;line-height:1.6;color:var(--caption);
+  letter-spacing:0;max-width:52ch;margin:var(--s2) 0 0;
+  padding-top:12px;position:relative;
+}
+.scalenote::before{content:"";position:absolute;top:0;left:0;
+  width:28px;height:1px;background:var(--rule)}
+/* Etikett-Variante: <span class="snlabel">Maßstab</span> in die scalenote setzen */
+.snlabel{display:block;font-family:var(--sans);font-size:9.5px;letter-spacing:.22em;
+  text-transform:uppercase;color:var(--ghost);margin-bottom:6px}
+
+/* ── Panel ── */
+.panel{gap:0}
+.pk{font-family:var(--sans);font-size:10.5px;letter-spacing:.16em;text-transform:uppercase;
+  color:var(--muted);margin:0 0 10px}
+.panel h3{font-family:var(--serif);font-weight:400;font-size:clamp(1.35rem,1.9vw,1.63rem);
+  line-height:1.15;margin:0 0 var(--s2);color:var(--head)}
+.pdesc{margin:0;color:var(--paper-dim);font-size:16px;line-height:1.6;max-width:44ch}
+
+.facts{margin:var(--s4) 0 0;display:flex;flex-direction:column;gap:var(--s2)}
+.facts>div{display:flex;flex-direction:column;gap:2px;
+  border-top:1px solid var(--rule-soft);padding-top:var(--s1)}
+.facts dt{font-family:var(--sans);font-size:10.5px;letter-spacing:.16em;text-transform:uppercase;
+  color:var(--muted)}
+.facts dd{margin:0;font-family:var(--sans);font-size:17px;color:var(--paper);
+  font-variant-numeric:tabular-nums}
+.facts dd .sub{color:var(--paper-dim);font-size:14px}
+
+/* ── Aufklapper ── */
+.more{border-top:1px solid var(--rule-soft);padding-top:12px;margin-top:var(--s4)}
+.more.wide{margin-top:var(--s4);max-width:74ch;border-top:0;padding-top:0}
+.more summary{font-family:var(--sans);font-size:13px;letter-spacing:.09em;color:var(--gold);
+  cursor:pointer;list-style:none;padding:.25rem 0}
+.more summary::-webkit-details-marker{display:none}
+.more summary::before{content:"+ ";font-family:var(--sans)}
+.more[open] summary::before{content:"– "}
+.more summary:hover{color:#F1CE93}
+.more p{margin:12px 0 0;font-size:15px;line-height:1.7;color:var(--paper-dim);max-width:74ch}
+
+/* ── Bedienelemente ── */
+.controls{margin-top:var(--s2)}
+.slabel{display:block;font-family:var(--sans);font-size:10.5px;letter-spacing:.16em;
+  text-transform:uppercase;color:var(--muted);margin-bottom:10px}
+.sv{color:var(--paper);font-size:13px;letter-spacing:.02em;text-transform:none;
+  font-variant-numeric:tabular-nums}
+
+input[type=range]{
+  -webkit-appearance:none;appearance:none;width:100%;background:transparent;
+  margin:0;padding:.55rem 0;cursor:pointer;display:block;
+}
+input[type=range]::-webkit-slider-runnable-track{height:2px;background:var(--rule);border-radius:2px}
+input[type=range]::-moz-range-track{height:2px;background:var(--rule);border-radius:2px}
+input[type=range]::-webkit-slider-thumb{
+  -webkit-appearance:none;appearance:none;width:26px;height:26px;border-radius:50%;
+  background:var(--paper);border:1px solid #1A2135;margin-top:-12px;
+  box-shadow:0 0 0 1px rgba(0,0,0,.5),0 2px 10px rgba(0,0,0,.55);
+}
+input[type=range]::-moz-range-thumb{
+  width:24px;height:24px;border-radius:50%;background:var(--paper);border:1px solid #1A2135;
+  box-shadow:0 0 0 1px rgba(0,0,0,.5),0 2px 10px rgba(0,0,0,.55);
+}
+input[type=range]:focus-visible::-webkit-slider-thumb{outline:2px solid var(--gold);outline-offset:3px}
+input[type=range]:focus-visible::-moz-range-thumb{outline:2px solid var(--gold);outline-offset:3px}
+
+.axis{width:100%;height:auto;margin-top:.1rem;background:transparent;border:0}
+.seasonbar{width:100%;height:auto;margin-top:12px;background:transparent;border:0}
+
+.stations{display:flex;flex-wrap:wrap;gap:6px;margin-top:20px}
+.stations button,.toggle button,.pickrow button{
+  font-family:var(--sans);font-size:13.5px;letter-spacing:.03em;
+  background:transparent;color:var(--paper-dim);
+  border:1px solid var(--rule);border-radius:100px;
+  padding:9px 18px;cursor:pointer;transition:border-color .18s,color .18s,background .18s;
+  min-height:38px;white-space:nowrap;
+}
+.stations button:hover,.toggle button:hover,.pickrow button:hover{
+  color:var(--paper);border-color:rgba(234,230,220,.4)}
+.stations button[aria-current=true],
+.toggle button[aria-pressed=true],
+.pickrow button[aria-pressed=true]{
+  color:#12161F;background:var(--paper);border-color:var(--paper);font-weight:600}
+:focus-visible{outline:2px solid var(--gold);outline-offset:3px;border-radius:3px}
+
+.togglerow{display:flex;flex-wrap:wrap;gap:var(--s2) 40px;margin-bottom:0}
+/* ▸ Schaltergruppe: Etikett auf eigener Zeile, Knöpfe nebeneinander darunter */
+.toggle{display:flex;flex-wrap:wrap;align-items:center;gap:6px}
+.toggle .tlabel{flex:0 0 100%;margin:0 0 10px}
+.tlabel{font-family:var(--sans);font-size:10.5px;letter-spacing:.16em;text-transform:uppercase;
+  color:var(--muted)}
+/* .toggle.vert braucht keine eigene Achse mehr — die Gruppe in Kapitel V hat
+   kein .tlabel und liegt damit ohnehin einzeilig. Klasse bleibt im Markup. */
+.sliderrow{display:grid;grid-template-columns:1fr;gap:var(--s3)}
+.sl{min-width:0}
+
+.hypnote{
+  margin:var(--s3) 0 0;padding:12px 14px;border-left:2px solid var(--gold);
+  background:rgba(228,176,99,.07);color:var(--gold);
+  font-family:var(--sans);font-size:13.5px;line-height:1.5;max-width:60ch;
+}
+.verdict{font-family:var(--sans);font-size:15px;line-height:1.4;margin:.2rem 0 0;
+  padding:12px 14px;border-radius:3px;background:rgba(234,230,220,.05);color:var(--paper-dim)}
+.verdict.hit{background:rgba(228,176,99,.13);color:var(--gold)}
+.verdict.hit-l{background:rgba(227,134,99,.13);color:var(--ember)}
+
+/* ── Kapitel I ──
+   ▸ .controls liegt jetzt IN .journey als drittes Kind und spannt das Band. */
+#tiefe .journey > .controls{grid-column:1 / -1;margin-top:var(--s2);padding-top:0}
+
+/* ── Kapitel II ──
+   ▸ Die Wirkkette wird zum Band, damit rechts neben ihr keine Leere bleibt.
+     Aktiv: Variante ohne Eingriff in app.js (viewBox bleibt 700 × 140).
+     Für die Bandvariante über zwölf Spalten die zwei Zeilen unten tauschen —
+     sie verlangt eine neue viewBox 1000 × 150 in app.js. */
+#leuchten .pickrow{margin:0 0 var(--s4)}
+#leuchten .glow > .stage{grid-column:2 / span 10;
+  border-top:1px solid var(--rule-soft);border-bottom:1px solid var(--rule-soft)}
+#leuchten .glow > .panel{grid-column:2 / span 7}
+/* Bandvariante:
+#leuchten .glow > .stage{grid-column:1 / -1;
+  border-top:1px solid var(--rule-soft);border-bottom:1px solid var(--rule-soft)}
+#leuchten .glow > .panel{grid-column:span 7}
+*/
+.pickrow{display:flex;flex-wrap:wrap;gap:6px}
+.catbar{list-style:none;display:flex;flex-wrap:wrap;gap:var(--s1) 40px;
+  margin:var(--s3) 0 0;padding:0;border-top:0}
+.catbar li{font-family:var(--sans);font-size:13.5px;color:var(--muted);
+  display:flex;align-items:center;gap:.5rem;transition:color .2s}
+.catbar li::before{content:"";width:8px;height:8px;border-radius:50%;background:currentColor;
+  opacity:.45;transition:opacity .2s}
+.catbar li.on{color:var(--paper)}
+.catbar li.on::before{opacity:1}
+.catbar li .cnt{color:var(--muted);font-size:12px}
+
+/* ── Kapitel III — die Ruhezone ── */
+#stern > .wrap > .stage{border-top:1px solid var(--rule-firm);
+  border-bottom:1px solid var(--rule-soft);padding:var(--s4) 0 36px}
+.twocol{display:grid;grid-template-columns:1fr 1fr;gap:var(--gutter);margin-top:var(--s5)}
+.tc-h{font-family:var(--sans);font-size:10.5px;letter-spacing:.16em;text-transform:uppercase;
+  margin:0 0 var(--s2);padding-bottom:12px;font-weight:600}
+.tc-h.gold{color:var(--gold);border-bottom:1px solid rgba(228,176,99,.28)}
+.tc-h.ember{color:var(--ember);border-bottom:1px solid rgba(227,134,99,.28)}
+.terms{margin:var(--s5) 0 0;padding-left:20px;border-left:1px solid var(--rule);
+  font-size:15px;line-height:1.65;color:var(--muted);max-width:74ch}
+.terms b{font-weight:400;font-style:italic;color:var(--paper-dim)}
+
+/* ── Kapitel IV ── */
+.phaserow{display:flex;align-items:center;gap:12px;margin-bottom:var(--s2)}
+.phaserow svg{flex:0 0 34px;width:34px;height:34px;background:transparent;border:0}
+.phaserow h3{margin:0}
+.skyfig{margin:0}
+.skyfig svg{display:block;width:100%;max-width:300px;height:auto;
+  background:var(--deep);border:1px solid var(--rule-soft);border-radius:3px}
+#finsternis .panel > .sl{margin-top:var(--s4)}
+
+/* ── Kapitel V — das Nachspiel ──
+   ▸ .toggle.vert und .sl liegen jetzt IN .stage (vor bzw. nach dem svg). */
+#zufall .sim > .stage{grid-column:3 / span 8}
+#zufall .sim > .panel{grid-column:3 / span 8;flex-direction:row;flex-wrap:wrap;
+  gap:var(--s5) 40px;margin-top:var(--s5)}
+#zufall .stage > .toggle.vert{justify-content:flex-end;margin:0 0 var(--s2)}
+#zufall .stage > .sl{margin-top:20px}
+#zufall .panel-live{flex:1 1 240px}
+#zufall .panel > .pdesc{flex:1 1 280px;max-width:46ch;align-self:flex-start}
+
+/* ── Fuß ── */
+.foot{padding:var(--s6) 0 80px;background:var(--deep)}
+.foot .wrap{display:grid;grid-template-columns:repeat(12,1fr);gap:var(--s3) 40px}
+.sources{grid-column:span 5;font-size:13.5px;line-height:1.7;color:#7A8194;
+  border-top:1px solid var(--rule-soft);padding-top:var(--s2);margin:0}
+.sources + .sources{grid-column:span 6;max-width:62ch}
+.colophon{grid-column:1 / -1;font-family:var(--serif);font-style:italic;font-size:15px;
+  color:var(--muted);margin:var(--s5) 0 0}
+
+/* ── SVG-Typografie ──
+   Die Schrift in den Diagrammen liegt in viewBox-Einheiten und schrumpft daher
+   auf schmalen Bildschirmen mit. --svgk gleicht das aus. */
+svg text{font-family:var(--sans);fill:var(--paper)}
+.sv-name{font-size:calc(13px * var(--svgk))}
+.sv-num{font-size:calc(11px * var(--svgk));fill:var(--paper-dim);font-variant-numeric:tabular-nums}
+.sv-small{font-size:calc(9.8px * var(--svgk));fill:var(--muted)}
+.sv-tick{font-size:calc(10px * var(--svgk));fill:var(--muted);font-variant-numeric:tabular-nums}
+.sv-band{font-size:calc(9px * var(--svgk));fill:var(--muted);letter-spacing:.14em}
+
+/* ── Responsiv: vier Umbruchpunkte werden zu drei ── */
+@media (max-width:1180px){ :root{--svgk:1.10} }
+
+@media (max-width:940px){
+  :root{--svgk:1.30}
+  .journey,.glow,.sim{grid-template-columns:1fr}
+  .journey > *,.glow > *,.sim > *,
+  #leuchten .glow > .stage,#leuchten .glow > .panel,
+  #zufall .sim > .stage,#zufall .sim > .panel{grid-column:1 / -1}
+  .stage > .controls,.panel > .controls{margin-top:0}
+  /* ▸ Kapitel I: bewegen, dann lesen */
+  #tiefe .journey > .stage{order:1}
+  #tiefe .journey > .controls{order:2;margin-top:0}
+  #tiefe .journey > .panel{order:3}
+  #zufall .sim > .panel{flex-direction:column;gap:var(--s4);margin-top:0}
+  .twocol{grid-template-columns:1fr;gap:var(--s5)}
+  .foot .wrap{grid-template-columns:1fr}
+  .sources,.sources + .sources{grid-column:1 / -1}
+  .skyfig svg{max-width:260px;margin:0 auto}
+}
+
+@media (max-width:640px){
+  :root{--svgk:1.55;--pad:20px}
+  /* ▸ Gliederung durch Wechsel des Satzspiegels: Text auf Rand,
+     Grafiken randlos und oben/unten von Haarlinien gefasst. */
+  .stage{margin-left:calc(-1 * var(--pad));margin-right:calc(-1 * var(--pad))}
+  .stage > svg{border-left:0;border-right:0;border-radius:0}
+  .stage > .scalenote,.stage > figcaption,.stage > .controls,
+  .stage > .toggle,.stage > .sl,.stage > .togglerow,.stage > .hypnote{
+    margin-left:var(--pad);margin-right:var(--pad)}
+  .skyfig svg{max-width:260px;margin:0 auto;border:1px solid var(--rule-soft);border-radius:3px}
+  h2{font-size:1.82rem}
+  #finsternis h2{font-size:2.12rem}
+  .scalenote{font-size:13px}
+  .stations button,.toggle button,.pickrow button{font-size:13px;padding:8px 14px}
+  .togglerow{flex-direction:column;gap:var(--s2)}
+  .chead{gap:0 14px}
+  .chead h2{margin-top:14px}
+}
+
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{animation-duration:.001ms!important;animation-iteration-count:1!important;
+    transition-duration:.001ms!important}
+}
+
+/* ══════════════════════════════════════════════════════════════
+   Nachbesserungen nach der Übertragungsprüfung
+   ══════════════════════════════════════════════════════════════ */
+
+/* Kapitel IV, rechte Spalte: Bildunterschrift des Himmelsbildes und
+   "ZUSTAND" berührten sich (gemessen 0 px), weil .panel{gap:0} gilt.
+   Gleiche Idiomatik wie die bestehende Regel für .panel > .sl. */
+#finsternis .panel > .panel-live{margin-top:var(--s4)}
+
+/* Kapitel IV, linke Spalte: die Reglerbeschriftung "Mond auf seiner Bahn"
+   stieß ohne Abstand an die Umschalterreihe darüber (gemessen 0 px). */
+#finsternis .controls > .togglerow{margin-bottom:var(--s4)}
+
+/* Etikett-Variante .snlabel: --ghost hatte auf dem Grund nur 3,49:1 und
+   damit zu wenig für 9,5-px-Versalien. Auf 4,9:1 angehoben, damit die
+   Variante gefahrlos aktiviert werden kann. */
+:root{--ghost:#767D8E}
+/* Kapitel IV: Die gelieferte Regel schob die Bedienelemente per margin-top:auto
+   ans Spaltenende, damit beide Spalten bündig abschließen. Das erzeugte 108 px
+   Leere zwischen Bildunterschrift und Reglern und löste die Bedienelemente
+   optisch von ihrer Grafik. Sie hängen jetzt an der Grafik; die Restfläche
+   liegt am Spaltenende, wo sie nicht als Loch wirkt. */
+#finsternis .stage > .controls{margin-top:var(--s4);padding-top:0}

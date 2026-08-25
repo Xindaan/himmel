@@ -1,0 +1,364 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ein Himmel, viele Welten</title>
+<meta name="description" content="Eine interaktive Reise durch die Tiefe des Himmels: Entfernungen, Leuchtmechanismen und die Geometrie der Finsternisse.">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<a class="skip" href="#tiefe">Zum Inhalt springen</a>
+
+<header class="hero">
+  <div class="wrap">
+    <p class="kicker">Eine Reise nach oben</p>
+    <h1>Ein Himmel,<br>viele Welten</h1>
+    <p class="lede">
+      Das Auge kann keine Entfernung sehen. Es legt alles, was über uns leuchtet, auf dieselbe
+      Kuppel: den Meteor in achtzig Kilometern Höhe, den Mond, die Sonne, den Lichtpunkt, dessen
+      Strahl seit vier Jahren unterwegs ist. Dahinter liegen völlig verschiedene Welten — und
+      jede leuchtet aus einem anderen Grund.
+    </p>
+    <p class="hero-note">Fünf Kapitel zum Selbstbewegen. Regler, Pfeiltasten oder Antippen.</p>
+  </div>
+</header>
+
+<main>
+
+<!-- ══════════ I — TIEFENREISE ══════════ -->
+<section class="chapter" id="tiefe">
+  <div class="wrap">
+    <div class="chead">
+      <span class="cnum">I</span>
+      <h2>Wie tief ist der Himmel?</h2>
+    </div>
+    <p class="clede">
+      Bewege dich von der Erdoberfläche nach außen. Innerhalb des Ausschnitts sind die Abstände
+      maßstäblich — der Ausschnitt selbst wächst mit jeder Reglerbewegung um ein Vielfaches.
+    </p>
+
+    <div class="journey">
+      <figure class="stage">
+        <svg id="j-scene" viewBox="0 0 540 470" preserveAspectRatio="xMidYMid meet"
+             role="img" aria-labelledby="j-scene-title">
+          <title id="j-scene-title">Ansicht des aktuellen Höhenbereichs</title>
+          <defs>
+            <linearGradient id="skyGrad" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0" stop-color="#070A12"/>
+              <stop offset="1" stop-color="#0E1728"/>
+            </linearGradient>
+            <radialGradient id="airGrad" cx="50%" cy="100%" r="70%">
+              <stop offset="0" stop-color="#4E7FB8" stop-opacity=".55"/>
+              <stop offset=".55" stop-color="#2A4C78" stop-opacity=".22"/>
+              <stop offset="1" stop-color="#16233A" stop-opacity="0"/>
+            </radialGradient>
+            <clipPath id="jClip"><rect x="0" y="0" width="540" height="470"/></clipPath>
+          </defs>
+          <rect width="540" height="470" fill="url(#skyGrad)"/>
+          <g clip-path="url(#jClip)">
+            <g id="j-air"></g>
+            <g id="j-earth"></g>
+            <g id="j-objects"></g>
+          </g>
+          <g id="j-frame"></g>
+        </svg>
+        <figcaption class="scalenote" id="j-scalenote"></figcaption>
+      </figure>
+
+      <div class="panel" id="j-panel">
+        <div class="panel-live" aria-live="polite">
+          <p class="pk">Was ist es?</p>
+          <h3 id="j-name">Erdoberfläche</h3>
+          <p class="pdesc" id="j-desc"></p>
+          <dl class="facts">
+            <div><dt>Entfernung</dt><dd id="j-dist"></dd></div>
+            <div><dt>Licht unterwegs</dt><dd id="j-light"></dd></div>
+            <div><dt>Warum es leuchtet</dt><dd id="j-mech"></dd></div>
+          </dl>
+        </div>
+        <details class="more">
+          <summary>Warum eine logarithmische Skala?</summary>
+          <p>Zwischen der Erdoberfläche und dem nächsten Sternsystem liegt der Faktor
+             10 000 000 000 000. Zeichnete man das linear, läge der Mond auf dieser Seite auf der
+             Erde — sein Abstand betrüge weniger als ein Millionstel Pixel. Eine logarithmische
+             Achse bildet nicht Strecken ab, sondern Faktoren: Jeder gleich lange Reglerweg
+             bedeutet dieselbe Vervielfachung. Deshalb hat sie auch keinen Nullpunkt; die Achse
+             beginnt hier bei zehn Kilometern.</p>
+        </details>
+      </div>
+
+      <!-- VERSCHOBEN: .controls liegt jetzt innerhalb von .journey und bildet
+           das Band über die ganze Breite des Grafikblocks. -->
+      <div class="controls">
+        <label class="slabel" for="j-slider">Entfernung von der Erdoberfläche</label>
+        <input type="range" id="j-slider" min="1" max="14" step="0.01" value="1"
+               aria-describedby="j-dist">
+        <svg id="j-axis" viewBox="0 0 1000 54" class="axis"
+             role="img" aria-label="Logarithmische Übersichtsachse von 10 Kilometern bis 100 Billionen Kilometern"></svg>
+        <div class="stations" role="group" aria-label="Stationen anspringen" id="j-stations"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════ II — WARUM LEUCHTET DAS ══════════ -->
+<!-- GEÄNDERT: Klasse alt entfernt — der Grundwechsel bleibt Kapitel IV vorbehalten. -->
+<section class="chapter" id="leuchten">
+  <div class="wrap">
+    <div class="chead">
+      <span class="cnum">II</span>
+      <h2>Warum leuchtet das?</h2>
+    </div>
+    <p class="clede">
+      Am Auge kommt in allen fünf Fällen dasselbe an: Licht. Der Unterschied liegt davor.
+    </p>
+
+    <div class="pickrow" role="group" aria-label="Objekt wählen" id="g-picker"></div>
+
+    <div class="glow">
+      <figure class="stage stage-flat">
+        <svg id="g-chain" viewBox="0 0 700 140" preserveAspectRatio="xMidYMid meet"
+             role="img" aria-labelledby="g-chain-title">
+          <title id="g-chain-title">Wirkkette</title>
+        </svg>
+      </figure>
+      <div class="panel">
+        <div class="panel-live" aria-live="polite">
+          <p class="pk">Kategorie</p>
+          <h3 id="g-cat"></h3>
+          <p class="pdesc" id="g-text"></p>
+        </div>
+        <details class="more" id="g-more">
+          <summary>Genauer</summary>
+          <p id="g-deep"></p>
+        </details>
+      </div>
+    </div>
+
+    <ul class="catbar" id="g-catbar" aria-label="Die drei Kategorien"></ul>
+  </div>
+</section>
+
+<!-- ══════════ III — STERN ODER STERNSCHNUPPE ══════════ -->
+<section class="chapter" id="stern">
+  <div class="wrap">
+    <div class="chead">
+      <span class="cnum">III</span>
+      <h2>Stern oder Sternschnuppe</h2>
+    </div>
+    <p class="clede">
+      Dasselbe Wort für zwei Dinge, die kaum weiter auseinanderliegen könnten.
+    </p>
+
+    <figure class="stage stage-flat">
+      <svg id="s-scale" viewBox="0 0 900 200" preserveAspectRatio="xMidYMid meet"
+           role="img" aria-label="Logarithmischer Größenvergleich vom Meteoroiden bis zur Sonne über zwölf Zehnerpotenzen"></svg>
+      <figcaption class="scalenote">Logarithmische Größenachse — jeder Teilstrich bedeutet das Zehnfache. Zwölf Zehnerpotenzen liegen zwischen dem Teilchen und dem Stern.</figcaption>
+    </figure>
+
+    <div class="twocol">
+      <div class="tc">
+        <h3 class="tc-h gold">Ein Stern</h3>
+        <dl class="facts">
+          <div><dt>Was</dt><dd>Eine Kugel aus heißem Plasma</dd></div>
+          <div><dt>Größe</dt><dd>Die Sonne: 1,39 Mio. km Durchmesser</dd></div>
+          <div><dt>Entfernung</dt><dd>Die nächsten: Lichtjahre</dd></div>
+          <div><dt>Dauer</dt><dd>Milliarden Jahre</dd></div>
+        </dl>
+      </div>
+      <div class="tc">
+        <h3 class="tc-h ember">Eine Sternschnuppe</h3>
+        <dl class="facts">
+          <div><dt>Was</dt><dd>Leuchtendes Gas um ein festes Teilchen</dd></div>
+          <div><dt>Größe</dt><dd>Meist Sandkorn bis Kieselstein</dd></div>
+          <div><dt>Entfernung</dt><dd>80 bis 120 km über dir</dd></div>
+          <div><dt>Dauer</dt><dd>Bruchteile einer Sekunde bis wenige Sekunden</dd></div>
+        </dl>
+      </div>
+    </div>
+
+    <p class="terms">
+      <b>Meteoroid</b> — der Körper im All. <b>Meteor</b> — die Leuchterscheinung beim Eintritt.
+      <b>Meteorit</b> — was den Boden erreicht. Größere Körper erzeugen hellere und längere
+      Erscheinungen; nicht jeder Meteor stammt von einem winzigen Teilchen.
+    </p>
+  </div>
+</section>
+
+<!-- ══════════ IV — FINSTERNIS-SIMULATION ══════════ -->
+<!-- GEÄNDERT: Klasse alt entfernt; der Grund kommt jetzt über #finsternis. -->
+<section class="chapter" id="finsternis">
+  <div class="wrap">
+    <div class="chead">
+      <span class="cnum">IV</span>
+      <h2>Neumond ist nicht genug</h2>
+    </div>
+    <p class="clede">
+      Ein Neumond ist die Bedingung für eine Sonnenfinsternis, ein Vollmond für eine
+      Mondfinsternis. Beides gibt es jeden Monat. Finsternisse nicht. Bewege den Mond und
+      sieh nach, woran es liegt.
+    </p>
+
+    <div class="sim">
+      <figure class="stage">
+        <svg id="e-orbit" viewBox="0 0 700 490" preserveAspectRatio="xMidYMid meet"
+             role="img" aria-labelledby="e-orbit-title" aria-describedby="e-orbit-desc">
+          <title id="e-orbit-title">Mondbahn um die Erde</title>
+          <desc id="e-orbit-desc"></desc>
+        </svg>
+        <figcaption class="scalenote" id="e-scalenote"></figcaption>
+
+        <!-- VERSCHOBEN: Ansicht, Bahnneigung und der Regler „Mond auf seiner Bahn"
+             stehen jetzt unter der Bahnansicht, weil sie sie steuern. -->
+        <div class="controls">
+          <div class="togglerow">
+            <div class="toggle" role="group" aria-label="Ansicht">
+              <span class="tlabel">Ansicht</span>
+              <button type="button" id="e-view-top" aria-pressed="true">Von oben</button>
+              <button type="button" id="e-view-side" aria-pressed="false">Von der Seite</button>
+            </div>
+            <div class="toggle" role="group" aria-label="Bahnneigung">
+              <span class="tlabel">Bahnneigung</span>
+              <button type="button" id="e-tilt-real" aria-pressed="true">5,1° — real</button>
+              <button type="button" id="e-tilt-zero" aria-pressed="false">0° — hypothetisch</button>
+            </div>
+          </div>
+
+          <div class="sl">
+            <label class="slabel" for="e-u">Mond auf seiner Bahn <span class="sv" id="e-u-val"></span></label>
+            <input type="range" id="e-u" min="0" max="360" step="0.1" value="90">
+          </div>
+
+          <p class="hypnote" id="e-hyp" hidden>
+            Hypothetischer Modus: Die Mondbahn liegt hier in der Erdbahnebene. So ist sie in
+            Wirklichkeit nicht.
+          </p>
+        </div>
+      </figure>
+
+      <div class="panel">
+        <figure class="skyfig">
+          <svg id="e-sky" viewBox="0 0 240 240" preserveAspectRatio="xMidYMid meet"
+               role="img" aria-labelledby="e-sky-title" aria-describedby="e-sky-desc">
+            <title id="e-sky-title">Winkelgetreue Ansicht</title>
+            <desc id="e-sky-desc"></desc>
+          </svg>
+          <figcaption class="scalenote" id="e-skycap"></figcaption>
+        </figure>
+        <div class="panel-live" aria-live="polite">
+          <p class="pk">Zustand</p>
+          <div class="phaserow">
+            <svg id="e-phasedisc" viewBox="0 0 44 44" role="img" aria-label="Mondphase"></svg>
+            <h3 id="e-phase"></h3>
+          </div>
+          <p class="verdict" id="e-verdict"></p>
+          <dl class="facts">
+            <div><dt id="e-lab1">Schattenachse verfehlt die Erdmitte um</dt><dd id="e-val1"></dd></div>
+            <div><dt>Abstand des Mondes von der Ekliptik</dt><dd id="e-val2"></dd></div>
+          </dl>
+        </div>
+
+        <!-- VERSCHOBEN: Die Lage der Bahn zur Sonne gehört zum Zustand und steht
+             darum in der rechten Spalte. -->
+        <div class="sl">
+          <label class="slabel" for="e-s">Lage der Mondbahn zur Sonne <span class="sv" id="e-s-val"></span></label>
+          <input type="range" id="e-s" min="0" max="360" step="0.5" value="90">
+          <svg id="e-seasonbar" viewBox="0 0 400 34" class="seasonbar"
+               role="img" aria-label="Lage der Finsternis-Fenster im Jahreslauf"></svg>
+          <p class="scalenote">Gold: die Zeitfenster, in denen eine Sonnenfinsternis möglich ist.</p>
+        </div>
+      </div>
+    </div>
+
+    <details class="more wide">
+      <summary>Was eine Finsternis-Saison ist</summary>
+      <p>
+        Die beiden Punkte, an denen die Mondbahn die Erdbahnebene kreuzt, heißen Knoten. Nur wenn
+        die Verbindungslinie dieser Knoten ungefähr zur Sonne zeigt, kann ein Neumond genau genug
+        vor der Sonne stehen. Das ist zweimal im Jahr für jeweils gut einen Monat der Fall — das
+        sind die Finsternis-Saisons. Weil die Knotenlinie langsam rückwärts wandert und einen
+        vollen Umlauf in 18,6 Jahren macht, verschieben sich diese Fenster von Jahr zu Jahr um
+        etwa drei Wochen nach vorn; sie wiederholen sich im Abstand von rund 173 Tagen.
+      </p>
+      <p>
+        Diese Simulation rechnet mit kreisförmigen Bahnen und mittleren Abständen. Die Sonne steht
+        während eines Umlaufs still — in Wirklichkeit wandert die Erde weiter, weshalb ein
+        vollständiger Phasenzyklus 29,5 Tage dauert und nicht 27,3.
+      </p>
+    </details>
+  </div>
+</section>
+
+<!-- ══════════ V — DER 400-FACHE ZUFALL ══════════ -->
+<section class="chapter" id="zufall">
+  <div class="wrap">
+    <div class="chead">
+      <span class="cnum">V</span>
+      <h2>Der 400-fache Zufall</h2>
+    </div>
+    <p class="clede">
+      Die Sonne hat den rund 400-fachen Durchmesser des Mondes — und steht rund 390-mal weiter
+      weg. Beide Faktoren heben einander auf.
+    </p>
+
+    <div class="sim">
+      <figure class="stage">
+        <!-- VERSCHOBEN: Umschalter über die Figur, Abstandsregler direkt darunter. -->
+        <div class="toggle vert" role="group" aria-label="Darstellung">
+          <button type="button" id="a-mode-true" aria-pressed="true">Wahre Größe</button>
+          <button type="button" id="a-mode-sky" aria-pressed="false">Größe am Himmel</button>
+        </div>
+
+        <svg id="a-view" viewBox="0 0 640 380" preserveAspectRatio="xMidYMid meet"
+             role="img" aria-labelledby="a-view-title" aria-describedby="a-view-desc">
+          <title id="a-view-title">Vergleich von wahrer und scheinbarer Größe</title>
+          <desc id="a-view-desc"></desc>
+        </svg>
+
+        <div class="sl">
+          <label class="slabel" for="a-dist">Abstand des Mondes <span class="sv" id="a-dist-val"></span></label>
+          <input type="range" id="a-dist" min="356400" max="406700" step="100" value="384400">
+        </div>
+
+        <figcaption class="scalenote" id="a-scalenote"></figcaption>
+      </figure>
+
+      <div class="panel">
+        <div class="panel-live" aria-live="polite">
+          <p class="pk">Am Himmel</p>
+          <h3 id="a-head"></h3>
+          <dl class="facts">
+            <div><dt>Sonne, scheinbarer Durchmesser</dt><dd id="a-sun"></dd></div>
+            <div><dt>Mond, scheinbarer Durchmesser</dt><dd id="a-moon"></dd></div>
+          </dl>
+        </div>
+        <p class="pdesc" id="a-verdict"></p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer class="foot">
+  <div class="wrap">
+    <p class="sources">
+      Quellen: NASA Science — <i>Why Do Eclipses Happen</i>, <i>Moon Facts</i>, <i>Sun Facts</i>,
+      <i>Auroras</i>, <i>Meteors &amp; Meteorites: Facts</i>, <i>Supermoons</i> ·
+      NASA/GSFC Eclipse Web Site (F. Espenak), <i>Five Millennium Canon of Solar Eclipses</i> ·
+      ESO / NASA — <i>Alpha Centauri</i> · OpenStax, <i>Astronomy 2e</i>.
+    </p>
+    <p class="sources">
+      Alle Zahlen gerundet. Entfernungen im Sonnensystem schwanken mit den Bahnen; Venus und
+      Neptun sind bei größter Erdnähe angegeben. Alpha Centauri ist ein Dreifachsystem: Das
+      Hauptpaar steht 4,37 Lichtjahre entfernt, sein lichtschwacher Begleiter Proxima mit
+      4,24 Lichtjahren derzeit am nächsten.
+    </p>
+    <p class="colophon">Für Birgit · August 2026</p>
+  </div>
+</footer>
+
+</main>
+<script src="app.js"></script>
+</body>
+</html>
